@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>VR Builders & Developers</title>
+
+    <title>
+    VR Builders | Quality Homes, Villas and Properties
+</title>
+
+<meta
+    name="description"
+    content="Explore quality homes, villas and property solutions from VR Builders. View available properties, locations, prices and enquire today."
+>
+
+<meta
+    name="keywords"
+    content="VR Builders, villas, homes, properties, real estate, Kerala"
+>
+
+<meta name="robots" content="index, follow">
+
+<meta
+    property="og:title"
+    content="VR Builders | Quality Homes and Properties"
+>
+
+<meta
+    property="og:description"
+    content="Explore available properties and contact VR Builders today."
+>
+
+<meta
+    property="og:type"
+    content="website"
+>
+
+<meta
+    property="og:url"
+    content="https://your-domain.com/"
+>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudfare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="nav-logo" href="{{ url_for('home') }}">
+                <img
+                    src="{{ url_for('static', filename='images/VR.png') }}"
+                    alt="VR Builders and Developers logo"
+                >
+            </a>
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                type="button"
+                aria-label="Open navigation menu"
+            >
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#properties">Properties</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="top-section" id="home">
+            <div class="logo-wrapper">
+                <img
+                    class="main-logo"
+                    src="{{ url_for('static', filename='images/VR LOGO.jpg') }}"
+                    alt="VR Builders and Developers"
+                >
+            </div>
+
+            <p class="agency-type">
+                BUILDERS &amp; DEVELOPERS
+            </p>
+
+            <h1>
+                Building spaces
+                <span>with purpose.</span>
+            </h1>
+
+            <p class="intro-text">
+                We help families, investors, and businesses find
+                reliable spaces designed for a better future.
+            </p>
+
+            <div class="hero-buttons">
+                <a class="primary-button" href="#properties">
+                    Explore Properties
+                </a>
+
+                <a class="secondary-button" href="#contact">
+                    Contact Us
+                </a>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section about-section" id="about">
+            <p class="section-label">ABOUT VR BUILDERS</p>
+
+            <h2>
+                Spaces that feel
+                <span>right.</span>
+            </h2>
+
+            <p class="section-text">
+                VR Builders &amp; Developers is focused on helping people
+                discover dependable properties and make confident
+                real-estate decisions.
+            </p>
+
+            <p class="section-text">
+                From family homes and used villas to land and investment
+                opportunities, we aim to make the property journey clear,
+                simple, and trustworthy.
+            </p>
+        </section>
+
+        <!-- Services -->
+        <section class="section services-section" id="services">
+            <p class="section-label">WHAT WE DO</p>
+
+            <h2>
+                Real estate made
+                <span>simple.</span>
+            </h2>
+
+            <div class="service-grid">
+                <article class="service-card">
+                    <span>01</span>
+
+                    <h3>Property Sales</h3>
+
+                    <p>
+                        Find suitable properties for living, investment,
+                        and long-term value.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <span>02</span>
+
+                    <h3>Property Guidance</h3>
+
+                    <p>
+                        Get practical support while comparing locations,
+                        property types, and requirements.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <span>03</span>
+
+                    <h3>Development</h3>
+
+                    <p>
+                        Explore thoughtfully planned spaces designed around
+                        modern needs and future growth.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Properties -->
+        <section class="section properties-section" id="properties">
+            <div class="properties-heading">
+                <p class="section-label">FEATURED PROPERTIES</p>
+
+                <h2>
+                    Find a place that feels
+                    <span>right.</span>
+                </h2>
+
+                <p>
+                    Explore selected properties available for sale,
+                    rent, and investment.
+                </p>
+            </div>
+
+            <form
+    class="property-search"
+    action="{{ url_for('home') }}"
+    method="GET"
+>
+    <div class="search-main">
+        <label for="search">
+            Search property
+        </label>
+
+        <input
+            id="search"
+            name="search"
+            type="search"
+            value="{{ search_text }}"
+            placeholder="Search location or property..."
+        >
+    </div>
+
+    <div class="search-field">
+        <label for="category">
+            Type
+        </label>
+
+        <select id="category" name="category">
+            <option value="">
+                All types
+            </option>
+
+            <option
+                value="Used Villa"
+                {% if selected_category == "Used Villa" %}
+                    selected
+                {% endif %}
+            >
+                Used Villa
+            </option>
+
+            <option
+                value="New Villa"
+                {% if selected_category == "New Villa" %}
+                    selected
+                {% endif %}
+            >
+                New Villa
+            </option>
+
+            <option
+                value="Apartment"
+                {% if selected_category == "Apartment" %}
+                    selected
+                {% endif %}
+            >
+                Apartment
+            </option>
+
+            <option
+                value="Land"
+                {% if selected_category == "Land" %}
+                    selected
+                {% endif %}
+            >
+                Land
+            </option>
+
+            <option
+                value="Commercial"
+                {% if selected_category == "Commercial" %}
+                    selected
+                {% endif %}
+            >
+                Commercial
+            </option>
+        </select>
+    </div>
+
+    <div class="search-field">
+        <label for="status">
+            Listing
+        </label>
+
+        <select id="status" name="status">
+            <option value="">
+                Sale or rent
+            </option>
+
+            <option
+                value="For Sale"
+                {% if selected_status == "For Sale" %}
+                    selected
+                {% endif %}
+            >
+                For Sale
+            </option>
+
+            <option
+                value="For Rent"
+                {% if selected_status == "For Rent" %}
+                    selected
+                {% endif %}
+            >
+                For Rent
+            </option>
+
+            <option
+                value="Investment"
+                {% if selected_status == "Investment" %}
+                    selected
+                {% endif %}
+            >
+                Investment
+            </option>
+        </select>
+    </div>
+
+    <div class="search-field">
+        <label for="max_budget">
+            Maximum budget
+        </label>
+
+        <select id="max_budget" name="max_budget">
+            <option value="">
+                Any budget
+            </option>
+
+            <option
+                value="3000000"
+                {% if selected_budget == "3000000" %}
+                    selected
+                {% endif %}
+            >
+                Up to ₹30 lakh
+            </option>
+
+            <option
+                value="5000000"
+                {% if selected_budget == "5000000" %}
+                    selected
+                {% endif %}
+            >
+                Up to ₹50 lakh
+            </option>
+
+            <option
+                value="10000000"
+                {% if selected_budget == "10000000" %}
+                    selected
+                {% endif %}
+            >
+                Up to ₹1 crore
+            </option>
+
+            <option
+                value="25000000"
+                {% if selected_budget == "25000000" %}
+                    selected
+                {% endif %}
+            >
+                Up to ₹2.5 crore
+            </option>
+        </select>
+    </div>
+
+    <button
+        class="property-search-button"
+        type="submit"
+    >
+        Search
+    </button>
+
+    <a
+        class="clear-search"
+        href="{{ url_for('home') }}"
+    >
+        Clear
+    </a>
+</form>
+
+            <div class="property-list">
+                {% for property in properties %}
+                    <article class="listing-card">
+                        
+<div class="listing-image">
+    {% set image_items = property.image_names.split(",") %}
+
+    {% if image_items and image_items[0] %}
+        {% set first_item = image_items[0] %}
+
+        {% if "|" in first_item %}
+            {% set first_parts = first_item.split("|") %}
+            {% set first_filename = first_parts[1] %}
+        {% else %}
+            {% set first_filename = first_item %}
+        {% endif %}
+
+        <img
+            src="{{ url_for(
+                'uploaded_file',
+                filename=first_filename
+            ) }}"
+            alt="{{ property.title }}"
+        >
+    {% else %}
+        <div class="image-placeholder">
+            Property image
+        </div>
+    {% endif %}
+
+    <span class="listing-status">
+        {{ property.status }}
+    </span>
+</div>
+                        <div class="listing-content">
+                            <p class="listing-category">
+                                {{ property.category }}
+                            </p>
+
+                            <h3>{{ property.title }}</h3>
+
+                            <p class="listing-location">
+                                📍 {{ property.location }}
+                            </p>
+
+                            <div class="listing-features">
+                                {% if property.bedrooms %}
+                                    <span>
+                                        🛏 {{ property.bedrooms }} Beds
+                                    </span>
+                                {% endif %}
+
+                                {% if property.bathrooms %}
+                                    <span>
+                                        ▣ {{ property.bathrooms }} Baths
+                                    </span>
+                                {% endif %}
+
+                                {% if property.area %}
+                                    <span>
+                                        ⌂ {{ property.area }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <div class="listing-bottom">
+                                <strong>{{ property.price }}</strong>
+
+                                <a
+                                    href="{{ url_for(
+                                        'property_detail',
+                                        property_id=property.id
+                                    ) }}"
+                                >
+                                    View details
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                {% else %}
+                    <div class="empty-properties">
+                        <p>No properties available yet.</p>
+
+                        <a
+                            class="primary-button"
+                            href="{{ url_for('admin_login') }}"
+                        >
+                            Add a Property
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact-section" id="contact">
+            <div class="contact-heading">
+                <p class="section-label">LET'S TALK</p>
+
+                <h2>
+                    Have a property
+                    <span>in mind?</span>
+                </h2>
+
+                <p>
+                    Tell us what you are looking for and our team will
+                    get back to you.
+                </p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="contact-details">
+                    <h3>Contact VR Builders</h3>
+
+                    <p class="details-intro">
+                        We are ready to help you find the right space.
+                    </p>
+
+                    <a href="tel:9961696868">
+                        <span>Phone</span>
+                        9961696868
+                    </a>
+
+                    <a
+                        href="https://wa.me/919961696868"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <span>WhatsApp</span>
+                        Chat with us on WhatsApp
+                    </a>
+
+                    <div>
+                        <span>Availability</span>
+                        Monday to Saturday
+                    </div>
+                </div>
+
+                <form
+                    class="contact-form"
+                    action="{{ url_for('contact') }}"
+                    method="POST"
+                >
+                    <div class="form-top">
+                        <span>PROPERTY ENQUIRY</span>
+
+                        <h3>
+                            Tell us what you need.
+                        </h3>
+                    </div>
+
+                    <label for="name">Name</label>
+
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        placeholder="Your name"
+                        required
+                    >
+
+                    <label for="email">Email</label>
+
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                    <label for="phone">Phone</label>
+
+                    <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        placeholder="Your phone number"
+                        required
+                    >
+
+                    <label for="requirement">Requirement</label>
+
+                    <select id="requirement" name="requirement">
+                        <option value="Buy a property">
+                            Buy a property
+                        </option>
+
+                        <option value="Rent a property">
+                            Rent a property
+                        </option>
+
+                        <option value="Used villa">
+                            Used villa
+                        </option>
+
+                        <option value="Land">
+                            Land
+                        </option>
+
+                        <option value="Sell a property">
+                            Sell a property
+                        </option>
+                    </select>
+
+                    <label for="message">Message</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Tell us about your requirement"
+                    ></textarea>
+
+                    <button
+                        class="primary-button"
+                        type="submit"
+                    >
+                        Send Enquiry
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    
+
+    <!-- WhatsApp button -->
+    <a
+    class="whatsapp-float"
+    href="https://wa.me/919961696868"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat with VR Builders on WhatsApp"
+>
+    <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
+</a>
+    <!-- VR Assistant -->
+    <div class="vr-assistant">
+        <div class="vr-chatbox" id="vrChatbox">
+            <div class="vr-chat-header">
+                <div class="vr-profile">
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='images/vx-assistant-avatar.png'
+                        ) }}"
+                        alt="VR Assistant"
+                    >
+
+                    <div>
+                        <strong>VR Assistant</strong>
+                        <small>Online now</small>
+                    </div>
+                </div>
+
+                <button
+                    class="vr-close-button"
+                    id="vrCloseButton"
+                    type="button"
+                    aria-label="Close VR Assistant"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div class="vr-chat-messages" id="vrMessages">
+                <div class="vr-message vr-bot-message">
+                    Hi, I am VR Assistant. How can I help you today?
+                </div>
+
+                <div class="vr-quick-actions">
+                    <button
+                        type="button"
+                        data-message="I want to buy a property"
+                    >
+                        Buy property
+                    </button>
+
+                    <button
+                        type="button"
+                        data-message="I want to find a used villa"
+                    >
+                        Used villa
+                    </button>
+
+                    <button
+                        type="button"
+                        data-message="I want to rent a property"
+                    >
+                        Rent property
+                    </button>
+                </div>
+            </div>
+
+            <form class="vr-chat-form" id="vrChatForm">
+                <input
+                    id="vrInput"
+                    type="text"
+                    placeholder="Type your message..."
+                    autocomplete="off"
+                >
+
+                <button
+                    type="submit"
+                    aria-label="Send message"
+                >
+                    ➤
+                </button>
+            </form>
+        </div>
+
+        <button
+            class="vr-chat-button"
+            id="vrOpenButton"
+            type="button"
+            aria-label="Open VR Assistant"
+        >
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/VR.png'
+                ) }}"
+                alt="VR Assistant"
+            >
+
+            <span class="vr-chat-label">
+                VR Assistant
+            </span>
+        </button>
+    </div>
+
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const navLinks = document.getElementById("navLinks");
+
+        menuButton.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("show");
+            });
+        });
+
+        const vrOpenButton = document.getElementById("vrOpenButton");
+        const vrCloseButton = document.getElementById("vrCloseButton");
+        const vrChatbox = document.getElementById("vrChatbox");
+        const vrChatForm = document.getElementById("vrChatForm");
+        const vrInput = document.getElementById("vrInput");
+        const vrMessages = document.getElementById("vrMessages");
+
+        vrOpenButton.addEventListener("click", function () {
+            vrChatbox.classList.add("open");
+        });
+
+        vrCloseButton.addEventListener("click", function () {
+            vrChatbox.classList.remove("open");
+        });
+
+        function addMessage(message, className) {
+            const messageElement = document.createElement("div");
+
+            messageElement.className =
+                "vr-message " + className;
+
+            messageElement.textContent = message;
+            vrMessages.appendChild(messageElement);
+            vrMessages.scrollTop = vrMessages.scrollHeight;
+        }
+
+        function getVxReply(message) {
+            const text = message.toLowerCase();
+
+            if (
+                text.includes("buy") ||
+                text.includes("purchase") ||
+                text.includes("വീട് വേണം") ||
+                text.includes("property വേണം")
+            ) {
+                return (
+                    "Sure. Please share your preferred location, " +
+                    "budget, and property type."
+                );
+            }
+
+            if (
+                text.includes("villa") ||
+                text.includes("വില്ല")
+            ) {
+                return (
+                    "We can help you find a suitable villa. " +
+                    "Please share the location and budget."
+                );
+            }
+
+            if (
+                text.includes("rent") ||
+                text.includes("വാടക")
+            ) {
+                return (
+                    "Please tell me the location, budget, and " +
+                    "property type you need for rent."
+                );
+            }
+
+            if (
+                text.includes("hello") ||
+                text.includes("hi") ||
+                text.includes("hey")
+            ) {
+                return (
+                    "Hi. I am VR Assistant. How can I help you?"
+                );
+            }
+
+            return (
+                "Thank you for your message. You can share your " +
+                "location, budget, or property requirement. " +
+                "You may also call 9961696868."
+            );
+        }
+
+        vrChatForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const message = vrInput.value.trim();
+
+            if (!message) {
+                return;
+            }
+
+            addMessage(message, "vr-user-message");
+
+            const reply = getVxReply(message);
+
+            setTimeout(function () {
+                addMessage(reply, "vr-bot-message");
+            }, 350);
+
+            vrInput.value = "";
+        });
+
+        document.querySelectorAll(
+            ".vr-quick-actions button"
+        ).forEach(function (button) {
+            button.addEventListener("click", function () {
+                const message = button.dataset.message;
+
+                vrInput.value = message;
+                vrChatForm.requestSubmit();
+            });
+        });
+    </script>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <div class="footer-brand-row">
+                <img
+                    class="footer-logo"
+                    src="{{ url_for(
+                        'static',
+                        filename='images/VR.png'
+                    ) }}"
+                    alt="VR Builders logo"
+                >
+
+                <div>
+                    <h3>VR Builders</h3>
+                    <p>Homes made for better living.</p>
+                </div>
+            </div>
+
+            <p class="footer-description">
+                Trusted property solutions, quality homes, and
+                thoughtfully designed spaces for modern families.
+            </p>
+
+            <a
+                class="footer-whatsapp"
+                href="https://wa.me/919961696868"
+                target="_blank"
+                rel="noopener"
+            >
+                Chat on WhatsApp
+            </a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Explore</h4>
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#properties">
+                Properties
+            </a>
+            <a href="{{ url_for('home') }}#about">
+                About Us
+            </a>
+            <a href="{{ url_for('home') }}#contact">
+                Contact Us
+            </a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Information</h4>
+
+            <a href="/faq">FAQ</a>
+            <a href="/privacy-policy">
+                Privacy Policy
+            </a>
+            <a href="/terms-and-conditions">
+                Terms &amp; Conditions
+            </a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Contact</h4>
+
+            <p>Kerala, India</p>
+
+            <a href="tel:+919961696868">
+                +91 99616 96868
+            </a>
+
+            <a href="mailto:info@vrbuilders.com">
+                info@vrbuilders.com
+            </a>
+
+            <div class="social-links">
+                <a href="#" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="Facebook">Facebook</a>
+                <a href="#" aria-label="YouTube">YouTube</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 VR Builders. All rights reserved.</p>
+
+        <a href="{{ url_for('admin_login') }}">
+            Admin Login
+        </a>
+    </div>
+</footer>
+
+</body>
+</html>

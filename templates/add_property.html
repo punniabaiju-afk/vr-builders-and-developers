@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Add Property | VR Builders</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/style.css'
+        ) }}"
+    >
+
+    <style>
+        .admin-page {
+            background: #f7f3eb;
+            min-height: 100vh;
+            padding: 40px 20px 80px;
+        }
+
+        .admin-container {
+            margin: 0 auto;
+            max-width: 900px;
+        }
+
+        .admin-topbar {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .admin-topbar h1 {
+            color: #102a43;
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.1;
+        }
+
+        .admin-topbar a {
+            color: #102a43;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .admin-topbar a:hover {
+            color: #c79745;
+        }
+
+        .admin-card {
+            background: #ffffff;
+            border: 1px solid #d9e2ec;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(16, 42, 67, 0.1);
+            padding: clamp(22px, 5vw, 42px);
+        }
+
+        .admin-card-intro {
+            color: #627d98;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .admin-section {
+            border-top: 1px solid #d9e2ec;
+            margin-top: 30px;
+            padding-top: 25px;
+        }
+
+        .admin-section h2 {
+            color: #102a43;
+            font-family: Georgia, serif;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .admin-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .admin-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .admin-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .admin-field label {
+            color: #102a43;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .admin-field input,
+        .admin-field select,
+        .admin-field textarea {
+            background: #fbfcfd;
+            border: 1px solid #d9e2ec;
+            border-radius: 7px;
+            color: #243b53;
+            font-family: inherit;
+            font-size: 14px;
+            padding: 13px;
+            width: 100%;
+        }
+
+        .admin-field textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .admin-field input:focus,
+        .admin-field select:focus,
+        .admin-field textarea:focus {
+            border-color: #c79745;
+            outline: 2px solid rgba(199, 151, 69, 0.18);
+        }
+
+        .field-help {
+            color: #627d98;
+            font-size: 11px;
+        }
+
+        .upload-box {
+            background: #fbfcfd;
+            border: 1px dashed #c79745;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .upload-box + .upload-box {
+            margin-top: 13px;
+        }
+
+        .upload-box label {
+            color: #102a43;
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .upload-box input {
+            background: #ffffff;
+            border: 1px solid #d9e2ec;
+            border-radius: 6px;
+            padding: 9px;
+            width: 100%;
+        }
+
+        .upload-box small {
+            color: #627d98;
+            display: block;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .admin-actions {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .admin-submit {
+            background: #c79745;
+            border: 0;
+            border-radius: 6px;
+            color: #071a2b;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 14px 23px;
+        }
+
+        .admin-submit:hover {
+            background: #071a2b;
+            color: #ffffff;
+        }
+
+        .admin-cancel {
+            border: 1px solid #102a43;
+            border-radius: 6px;
+            color: #102a43;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 13px 20px;
+            text-decoration: none;
+        }
+
+        .admin-cancel:hover {
+            background: #102a43;
+            color: #ffffff;
+        }
+
+        .admin-alert {
+            background: #fff4e5;
+            border-left: 4px solid #c79745;
+            color: #102a43;
+            font-size: 13px;
+            margin-bottom: 22px;
+            padding: 13px 15px;
+        }
+
+        @media (max-width: 650px) {
+            .admin-page {
+                padding: 25px 14px 60px;
+            }
+
+            .admin-topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-field.full-width {
+                grid-column: auto;
+            }
+
+            .admin-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .admin-submit,
+            .admin-cancel {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-page">
+        <div class="admin-container">
+
+            <div class="admin-topbar">
+                <h1>Add Property</h1>
+
+                <a
+                    href="{{ url_for('admin_dashboard') }}"
+                >
+                    ← Back to dashboard
+                </a>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="admin-alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form
+                class="admin-card"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+                <p class="admin-card-intro">
+                    Add the property information and upload room-wise
+                    images. Customers will see these details on the
+                    property page.
+                </p>
+
+                <section class="admin-section">
+                    <h2>Basic information</h2>
+
+                    <div class="admin-grid">
+                        <div class="admin-field full-width">
+                            <label for="title">
+                                Property title *
+                            </label>
+
+                            <input
+                                id="title"
+                                name="title"
+                                type="text"
+                                placeholder="Example: Spacious Family Villa"
+                                required
+                            >
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="category">
+                                Category *
+                            </label>
+
+                            <select
+                                id="category"
+                                name="category"
+                                required
+                            >
+                                <option value="">
+                                    Select category
+                                </option>
+
+                                <option value="Used Villa">
+                                    Used Villa
+                                </option>
+
+                                <option value="New Villa">
+                                    New Villa
+                                </option>
+
+                                <option value="Apartment">
+                                    Apartment
+                                </option>
+
+                                <option value="Land">
+                                    Land
+                                </option>
+
+                                <option value="Commercial">
+                                    Commercial
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="status">
+                                Status
+                            </label>
+
+                            <select
+                                id="status"
+                                name="status"
+                            >
+                                <option value="For Sale">
+                                    For Sale
+                                </option>
+
+                                <option value="For Rent">
+                                    For Rent
+                                </option>
+
+                                <option value="Investment">
+                                    Investment
+                                </option>
+
+                                <option value="Sold">
+                                    Sold
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="location">
+                                Location *
+                            </label>
+
+                            <input
+                                id="location"
+                                name="location"
+                                type="text"
+                                placeholder="Kochi, Kerala"
+                                required
+                            >
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="price">
+                                Price
+                            </label>
+
+                            <input
+                                id="price"
+                                name="price"
+                                type="text"
+                                placeholder="₹85,00,000"
+                            >
+                        </div>
+
+                        <div class="admin-field">
+    <label for="price_numeric">
+        Price for budget filtering
+    </label>
+
+    <input
+        id="price_numeric"
+        name="price_numeric"
+        type="number"
+        min="0"
+        placeholder="8500000"
+    >
+
+    <span class="field-help">
+        Enter numbers only. Example: 8500000
+    </span>
+</div>
+
+                        <div class="admin-field">
+                            <label for="bedrooms">
+                                Bedrooms
+                            </label>
+
+                            <input
+                                id="bedrooms"
+                                name="bedrooms"
+                                type="text"
+                                placeholder="3"
+                            >
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="bathrooms">
+                                Bathrooms
+                            </label>
+
+                            <input
+                                id="bathrooms"
+                                name="bathrooms"
+                                type="text"
+                                placeholder="3"
+                            >
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="area">
+                                Built-up area
+                            </label>
+
+                            <input
+                                id="area"
+                                name="area"
+                                type="text"
+                                placeholder="2400 sq.ft."
+                            >
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="plot_size">
+                                Plot size
+                            </label>
+
+                            <input
+                                id="plot_size"
+                                name="plot_size"
+                                type="text"
+                                placeholder="8 cents"
+                            >
+                        </div>
+
+                        <div class="admin-field full-width">
+                            <label for="loan_available">
+                                Loan availability
+                            </label>
+
+                            <input
+                                id="loan_available"
+                                name="loan_available"
+                                type="text"
+                                placeholder="Home loan may be available"
+                            >
+
+                            <span class="field-help">
+                                Add a general note. Final approval depends
+                                on the bank and customer eligibility.
+                            </span>
+                        </div>
+
+                        <div class="admin-field full-width">
+                            <label for="map_query">
+                                Map location
+                            </label>
+
+                            <input
+                                id="map_query"
+                                name="map_query"
+                                type="text"
+                                placeholder="Kakkanad, Kochi, Kerala"
+                            >
+
+                            <span class="field-help">
+                                Enter a location that Google Maps can find.
+                            </span>
+                        </div>
+
+                        <div class="admin-field full-width">
+                            <label for="description">
+                                Description
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                placeholder="Describe the property, surroundings, road access, nearby facilities, and other useful details."
+                            ></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section">
+                    <h2>Property images</h2>
+
+                    <div class="upload-box">
+                        <label for="main_image">
+                            Main property image
+                        </label>
+
+                        <input
+                            id="main_image"
+                            type="file"
+                            name="main_image"
+                            accept=".jpg,.jpeg,.png,.webp"
+                        >
+
+                        <small>
+                            Choose one main image for the property card
+                            and detail page.
+                        </small>
+                    </div>
+
+                    <div class="upload-box">
+                        <label for="living_images">
+                            Living room images
+                        </label>
+
+                        <input
+                            id="living_images"
+                            type="file"
+                            name="living_images"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            multiple
+                        >
+
+                        <small>
+                            You can select multiple living room images.
+                        </small>
+                    </div>
+
+                    <div class="upload-box">
+                        <label for="bedroom_images">
+                            Bedroom images
+                        </label>
+
+                        <input
+                            id="bedroom_images"
+                            type="file"
+                            name="bedroom_images"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            multiple
+                        >
+
+                        <small>
+                            You can select multiple bedroom images.
+                        </small>
+                    </div>
+
+                    <div class="upload-box">
+                        <label for="washroom_images">
+                            Washroom images
+                        </label>
+
+                        <input
+                            id="washroom_images"
+                            type="file"
+                            name="washroom_images"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            multiple
+                        >
+
+                        <small>
+                            You can select multiple washroom images.
+                        </small>
+                    </div>
+
+                    <div class="upload-box">
+                        <label for="other_images">
+                            Other images
+                        </label>
+
+                        <input
+                            id="other_images"
+                            type="file"
+                            name="other_images"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            multiple
+                        >
+
+                        <small>
+                            Add kitchen, balcony, parking, garden,
+                            road view, and other images.
+                        </small>
+                    </div>
+
+                    <div class="upload-box">
+                        <label for="construction_images">
+                            Construction images
+                        </label>
+
+                        <input
+                            id="construction_images"
+                            type="file"
+                            name="construction_images"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            multiple
+                        >
+
+                        <small>
+                            Add construction progress images if available.
+                        </small>
+                    </div>
+                </section>
+
+                <div class="admin-actions">
+                    <button
+                        class="admin-submit"
+                        type="submit"
+                    >
+                        Publish Property
+                    </button>
+
+                    <a
+                        class="admin-cancel"
+                        href="{{ url_for('admin_dashboard') }}"
+                    >
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

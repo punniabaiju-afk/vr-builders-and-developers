@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ property.title }} | VR Builders
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/style.css'
+        ) }}"
+    >
+</head>
+
+<body class="property-detail-page">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a
+                class="nav-logo"
+                href="{{ url_for('home') }}"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/VR.png'
+                    ) }}"
+                    alt="VR Builders logo"
+                >
+            </a>
+
+            <a
+                class="detail-back-link"
+                href="{{ url_for('home') }}"
+            >
+                ← Back to properties
+            </a>
+        </div>
+    </nav>
+
+    <main class="property-detail">
+        <div class="detail-container">
+
+            <div class="detail-breadcrumb">
+                Home / Properties /
+                <span>{{ property.title }}</span>
+            </div>
+
+            <section class="detail-heading">
+                <div>
+                    <p class="detail-category">
+                        {{ property.category }}
+                    </p>
+
+                    <h1>{{ property.title }}</h1>
+
+                    <p class="detail-location">
+                        📍 {{ property.location }}
+                    </p>
+                </div>
+
+                <div class="heading-price">
+                    <span>{{ property.status }}</span>
+                    <strong>{{ property.price }}</strong>
+                </div>
+            </section>
+
+            <section class="detail-gallery-card">
+                <div class="gallery-main">
+                    {% set first_item = (
+                        property.image_names.split(",")[0]
+                    ) %}
+
+                    {% if first_item and "|" in first_item %}
+                        {% set first_parts = (
+                            first_item.split("|")
+                        ) %}
+
+                        {% set first_filename = (
+                            first_parts[1]
+                        ) %}
+                    {% else %}
+                        {% set first_filename = first_item %}
+                    {% endif %}
+
+                    {% if first_filename %}
+                        <img
+                            id="mainPropertyImage"
+                            src="{{ url_for(
+                                'uploaded_file',
+                                filename=first_filename
+                            ) }}"
+                            alt="{{ property.title }}"
+                        >
+                    {% else %}
+                        <div class="gallery-empty">
+                            Property image not available
+                        </div>
+                    {% endif %}
+
+                    <button
+                        class="gallery-control gallery-prev"
+                        id="galleryPrev"
+                        type="button"
+                        aria-label="Previous image"
+                    >
+                        ‹
+                    </button>
+
+                    <button
+                        class="gallery-control gallery-next"
+                        id="galleryNext"
+                        type="button"
+                        aria-label="Next image"
+                    >
+                        ›
+                    </button>
+
+                    <div
+                        class="gallery-count"
+                        id="galleryCount"
+                    >
+                        1
+                    </div>
+                </div>
+
+                <div class="gallery-bottom">
+                    <div
+                        class="gallery-thumbnails"
+                        id="galleryThumbnails"
+                    >
+                        {% for item in property.image_names.split(",") %}
+                            {% if item %}
+                                {% if "|" in item %}
+                                    {% set item_parts = (
+                                        item.split("|")
+                                    ) %}
+
+                                    {% set item_label = (
+                                        item_parts[0]
+                                    ) %}
+
+                                    {% set item_filename = (
+                                        item_parts[1]
+                                    ) %}
+                                {% else %}
+                                    {% set item_label = "property" %}
+                                    {% set item_filename = item %}
+                                {% endif %}
+
+                                <button
+                                    class="gallery-thumbnail"
+                                    type="button"
+                                    data-index="{{ loop.index0 }}"
+                                    data-label="{{ item_label }}"
+                                    data-url="{{ url_for(
+                                        'uploaded_file',
+                                        filename=item_filename
+                                    ) }}"
+                                >
+                                    <img
+                                        src="{{ url_for(
+                                            'uploaded_file',
+                                            filename=item_filename
+                                        ) }}"
+                                        alt="{{ item_label }}"
+                                    >
+
+                                    <span>
+                                        {{ item_label|replace(
+                                            "-",
+                                            " "
+                                        ) }}
+                                    </span>
+                                </button>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <section class="detail-main-grid">
+
+                <div class="detail-left-column">
+
+                    <div class="detail-card facts-card">
+                        <div class="card-heading">
+                            <p class="section-label">
+                                PROPERTY OVERVIEW
+                            </p>
+
+                            <h2>
+                                Everything you need
+                                <span>to know.</span>
+                            </h2>
+                        </div>
+
+                        <div class="facts-grid">
+                            {% if property.bedrooms %}
+                                <div class="fact-item">
+                                    <span class="fact-icon">🛏</span>
+                                    <div>
+                                        <strong>
+                                            {{ property.bedrooms }}
+                                        </strong>
+                                        <small>Bedrooms</small>
+                                    </div>
+                                </div>
+                            {% endif %}
+
+                            {% if property.bathrooms %}
+                                <div class="fact-item">
+                                    <span class="fact-icon">▣</span>
+                                    <div>
+                                        <strong>
+                                            {{ property.bathrooms }}
+                                        </strong>
+                                        <small>Bathrooms</small>
+                                    </div>
+                                </div>
+                            {% endif %}
+
+                            {% if property.area %}
+                                <div class="fact-item">
+                                    <span class="fact-icon">⌂</span>
+                                    <div>
+                                        <strong>
+                                            {{ property.area }}
+                                        </strong>
+                                        <small>Built-up area</small>
+                                    </div>
+                                </div>
+                            {% endif %}
+
+                            {% if property.plot_size %}
+                                <div class="fact-item">
+                                    <span class="fact-icon">◇</span>
+                                    <div>
+                                        <strong>
+                                            {{ property.plot_size }}
+                                        </strong>
+                                        <small>Plot size</small>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="detail-card description-card">
+                        <p class="section-label">
+                            ABOUT THIS PROPERTY
+                        </p>
+
+                        <h2>
+                            A space made for
+                            <span>your future.</span>
+                        </h2>
+
+                        <p class="description-text">
+                            {{ property.description }}
+                        </p>
+
+                        {% if property.loan_available %}
+                            <div class="loan-box">
+                                <div class="loan-icon">✓</div>
+
+                                <div>
+                                    <strong>
+                                        Loan information
+                                    </strong>
+
+                                    <p>
+                                        {{ property.loan_available }}
+                                    </p>
+
+                                    <small>
+                                        Final approval depends on bank
+                                        eligibility and documentation.
+                                    </small>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="detail-card location-card">
+                        <p class="section-label">
+                            LOCATION
+                        </p>
+
+                        <h2>
+                            Around the
+                            <span>property.</span>
+                        </h2>
+
+                        <p class="location-copy">
+                            {{ property.location }}
+                        </p>
+
+                        {% if property.map_query %}
+                            <div class="map-card">
+                                <iframe
+                                    title="Property location map"
+                                    src="https://www.google.com/maps?q={{ property.map_query|urlencode }}&output=embed"
+                                    loading="lazy"
+                                    allowfullscreen
+                                ></iframe>
+                            </div>
+
+                            <a
+                                class="map-link"
+                                href="https://www.google.com/maps/search/?api=1&query={{ property.map_query|urlencode }}"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Open full map →
+                            </a>
+                        {% else %}
+                            <div class="map-empty">
+                                Map location will be added soon.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <aside class="detail-right-column">
+
+                    <div class="detail-card enquiry-card">
+                        <p class="section-label">
+                            INTERESTED?
+                        </p>
+
+                        <h2>
+                            Make this place
+                            <span>yours.</span>
+                        </h2>
+
+                        <p>
+                            Share your details and our team will contact
+                            you about this property.
+                        </p>
+
+                        <a
+                            class="detail-whatsapp"
+                            href="https://wa.me/919961696868"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            <span>◉</span>
+                            WhatsApp Enquiry
+                        </a>
+
+                        <a
+                            class="detail-call"
+                            href="tel:9961696868"
+                        >
+                            Call 9961696868
+                        </a>
+
+                        <div class="enquiry-divider">
+                            <span>or send your details</span>
+                        </div>
+
+                        <form
+                            class="interest-form"
+                            action="{{ url_for('contact') }}"
+                            method="POST"
+                        >
+                            <input
+                                type="hidden"
+                                name="requirement"
+                                value="{{ property.title }}"
+                            >
+
+                            <label for="interest-name">
+                                Name
+                            </label>
+
+                            <input
+                                id="interest-name"
+                                type="text"
+                                name="name"
+                                placeholder="Your name"
+                                required
+                            >
+
+                            <label for="interest-phone">
+                                Phone
+                            </label>
+
+                            <input
+                                id="interest-phone"
+                                type="tel"
+                                name="phone"
+                                placeholder="9961696868"
+                                required
+                            >
+
+                            <label for="interest-email">
+                                Email
+                            </label>
+
+                            <input
+                                id="interest-email"
+                                type="email"
+                                name="email"
+                                placeholder="you@example.com"
+                            >
+
+                            <label for="interest-message">
+                                Message
+                            </label>
+
+                            <textarea
+                                id="interest-message"
+                                name="message"
+                                rows="4"
+                            >I am interested in {{ property.title }}.</textarea>
+
+                            <button
+                                class="primary-button"
+                                type="submit"
+                            >
+                                Send Interest
+                            </button>
+                        </form>
+                    </div>
+                </aside>
+            </section>
+
+        </div>
+    </main>
+
+    <div class="mobile-action-bar">
+        <a
+            href="tel:9961696868"
+        >
+            Call
+        </a>
+
+        <a
+            href="https://wa.me/919961696868"
+            target="_blank"
+            rel="noopener"
+        >
+            WhatsApp
+        </a>
+    </div>
+
+    <script>
+        const thumbnails = Array.from(
+            document.querySelectorAll(".gallery-thumbnail")
+        );
+
+        const mainImage = document.getElementById(
+            "mainPropertyImage"
+        );
+
+        const galleryCount = document.getElementById(
+            "galleryCount"
+        );
+
+        const previousButton = document.getElementById(
+            "galleryPrev"
+        );
+
+        const nextButton = document.getElementById(
+            "galleryNext"
+        );
+
+        let currentIndex = 0;
+
+        function showImage(index) {
+            if (!thumbnails.length || !mainImage) {
+                return;
+            }
+
+            currentIndex =
+                (index + thumbnails.length) %
+                thumbnails.length;
+
+            const selectedThumbnail =
+                thumbnails[currentIndex];
+
+            mainImage.src =
+                selectedThumbnail.dataset.url;
+
+            mainImage.alt =
+                selectedThumbnail.dataset.label;
+
+            galleryCount.textContent =
+                `${currentIndex + 1} / ${thumbnails.length}`;
+
+            thumbnails.forEach(function (thumbnail) {
+                thumbnail.classList.remove("selected");
+            });
+
+            selectedThumbnail.classList.add("selected");
+        }
+
+        thumbnails.forEach(function (thumbnail, index) {
+            thumbnail.addEventListener(
+                "click",
+                function () {
+                    showImage(index);
+                }
+            );
+        });
+
+        if (previousButton) {
+            previousButton.addEventListener(
+                "click",
+                function () {
+                    showImage(currentIndex - 1);
+                }
+            );
+        }
+
+        if (nextButton) {
+            nextButton.addEventListener(
+                "click",
+                function () {
+                    showImage(currentIndex + 1);
+                }
+            );
+        }
+
+        let touchStartX = 0;
+
+        if (mainImage) {
+            mainImage.addEventListener(
+                "touchstart",
+                function (event) {
+                    touchStartX =
+                        event.changedTouches[0].screenX;
+                },
+                { passive: true }
+            );
+
+            mainImage.addEventListener(
+                "touchend",
+                function (event) {
+                    const touchEndX =
+                        event.changedTouches[0].screenX;
+
+                    const difference =
+                        touchStartX - touchEndX;
+
+                    if (Math.abs(difference) < 45) {
+                        return;
+                    }
+
+                    if (difference > 0) {
+                        showImage(currentIndex + 1);
+                    } else {
+                        showImage(currentIndex - 1);
+                    }
+                },
+                { passive: true }
+            );
+        }
+
+        showImage(0);
+    </script>
+
+</body>
+</html>
+         

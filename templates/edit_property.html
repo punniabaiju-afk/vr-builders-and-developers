@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Property | VR Builders</title>
+</head>
+<body>
+    <h1>Edit Property</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <p>
+            <label>Title:</label><br>
+            <input type="text" name="title" value="{{ property.title }}" required>
+        </p>
+
+        <p>
+            <label>Category:</label><br>
+            <input type="text" name="category" value="{{ property.category }}">
+        </p>
+
+        <p>
+            <label>Status:</label><br>
+            <input type="text" name="status" value="{{ property.status }}">
+        </p>
+
+        <p>
+            <label>Location:</label><br>
+            <input type="text" name="location" value="{{ property.location }}">
+        </p>
+
+        <p>
+            <label>Price:</label><br>
+            <input type="text" name="price" value="{{ property.price }}">
+        </p>
+
+        <p>
+            <label>Description:</label><br>
+            <textarea name="description" rows="5">{{ property.description }}</textarea>
+        </p>
+
+        <p>
+            <button type="submit">Update Property</button>
+            <a href="{{ url_for('admin_dashboard') }}">Cancel</a>
+        </p>
+    </form>
+</body>
+</html>
