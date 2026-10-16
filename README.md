@@ -20,9 +20,6 @@ Features
 * Administrative panel
 * PostgreSQL database integration
 
-Keep only the features that are implemented and working in the application.
-
-Live Demo
 
 https://vr-builders-and-developers.onrender.com
 
